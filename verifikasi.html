@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#006432">
+<meta name="robots" content="noindex, nofollow">
+<title>Verifikasi Surat | SIMAS-NU MWC NU Sukodono</title>
+<style>
+:root{--g:#006432;--g2:#00863f;--gold:#d4a017;--mut:#5f7167;--red:#c0392b}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;background:#eef4ef;color:#1d2b22;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#00502a,var(--g2));color:#fff;padding:18px 16px;text-align:center;border-bottom:4px solid var(--gold)}
+header b{display:block;font-size:20px;letter-spacing:.5px}header small{opacity:.85;font-size:13px}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:18px 14px 28px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 12px #00643222;overflow:hidden}
+.st{padding:22px 18px;text-align:center}
+.st i{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 10px;border-radius:50%;font-style:normal;font-size:34px;color:#fff}
+.st h1{font-size:20px;margin-bottom:6px}.st p{font-size:14px;color:var(--mut);line-height:1.5}
+.ok{background:#e6f4ec}.ok i{background:var(--g2)}.ok h1{color:var(--g)}
+.no{background:#fbeceb}.no i{background:var(--red)}.no h1{color:var(--red)}
+.ld{background:#f2f7f3}.ld i{background:var(--gold);animation:sp 1s linear infinite;font-size:26px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.dt{padding:6px 18px 18px}
+.dt h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--g);margin:16px 0 6px;padding-bottom:4px;border-bottom:2px solid #e3ece6}
+.r{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed #e3ece6;font-size:14px}
+.r span{flex:0 0 38%;color:var(--mut)}.r b{flex:1;font-weight:600;word-break:break-word}
+.r b div+div{margin-top:2px}
+.note{margin-top:14px;font-size:12px;color:var(--mut);line-height:1.5;text-align:center}
+footer{text-align:center;font-size:12px;color:var(--mut);padding:14px}
+</style>
+</head>
+<body>
+<header><b>SIMAS-NU</b><small>Sistem Informasi Manajemen Administrasi Sukodono &bull; MWC NU Sukodono</small></header>
+<main>
+  <div class="card" id="card">
+    <div class="st ld" id="st"><i>&#8987;</i><h1>Memeriksa surat&hellip;</h1><p>Mohon tunggu sebentar</p></div>
+    <div class="dt" id="dt" hidden></div>
+  </div>
+  <p class="note" id="note" hidden>Data di atas diambil langsung dari sistem. Pastikan nomor, hal, tanggal, dan isi surat sama dengan surat yang Anda terima. Jika berbeda, hubungi sekretariat MWC NU Sukodono.</p>
+</main>
+<footer>Merawat Jagat Membangun Peradaban</footer>
+<script>
+// Alamat web app Apps Script SIMAS-NU (sama dengan yang dipakai index.html)
+var GAS_URL = "https://script.google.com/macros/s/AKfycbzqR5_jp1D7U-oqOQn4syZC4ZgNW9Li2xEmb6I50wtnNvxDVnNmrvCvNNHC6Z45Wl7eCg/exec";
+var $ = function (i) { return document.getElementById(i); };
+function state(cls, icon, title, text) {
+  var s = $('st'); s.className = 'st ' + cls;
+  s.innerHTML = '<i></i><h1></h1><p></p>';
+  s.querySelector('i').textContent = icon; s.querySelector('h1').textContent = title; s.querySelector('p').textContent = text;
+}
+function row(label, val) {
+  if (!val || (Array.isArray(val) && !val.length)) return '';
+  var r = document.createElement('div'); r.className = 'r';
+  var a = document.createElement('span'); a.textContent = label;
+  var b = document.createElement('b');
+  (Array.isArray(val) ? val : [val]).forEach(function (v) { var d = document.createElement('div'); d.textContent = v; b.appendChild(d); });
+  r.appendChild(a); r.appendChild(b);
+  return r;
+}
+function section(title, rows) {
+  var any = rows.filter(Boolean); if (!any.length) return null;
+  var w = document.createElement('div'); var h = document.createElement('h2'); h.textContent = title; w.appendChild(h);
+  any.forEach(function (r) { w.appendChild(r); }); return w;
+}
+(function () {
+  var p = new URLSearchParams(location.search), n = p.get('n') || '', id = p.get('id') || '';
+  if (!n || !id) { state('no', '\u2715', 'QR tidak lengkap', 'Pindai ulang QR pada surat. Jika masih gagal, hubungi sekretariat.'); return; }
+  fetch(GAS_URL + '?rpc=verifSurat&id=' + encodeURIComponent(id) + '&n=' + encodeURIComponent(n))
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d || !d.ok) { state('no', '\u2715', 'Surat tidak dapat diverifikasi', (d && d.error) || 'Data surat tidak ditemukan.'); return; }
+      state('ok', '\u2713', 'Surat Terdaftar', 'Surat ini tercatat resmi di SIMAS-NU MWC NU Sukodono.');
+      var dt = $('dt'); dt.innerHTML = '';
+      [section('Data Surat', [row('Jenis', d.jenis), row('Nomor', d.nomor), row('Sifat', d.sifat), row('Lampiran', d.lampiran), row('Hal', d.hal),
+         row('Tanggal Surat', [d.hijriyah ? d.hijriyah + ' H' : '', d.tanggal ? d.tanggal + ' M' : ''].filter(Boolean)), row('Kepada', d.kepada)]),
+       section('Pelaksanaan', [row('Hari', d.hari), row('Tanggal', d.tanggalAcara), row('Pukul', d.pukul), row('Tempat', d.tempat), row('Acara', d.acara)]),
+       section('Penerbit', [row('Instansi', d.instansi), row('Pengurus', d.pengurus)])
+      ].forEach(function (s) { if (s) dt.appendChild(s); });
+      dt.hidden = false; $('note').hidden = false;
+    })
+    .catch(function () { state('no', '!', 'Gagal menghubungi server', 'Periksa koneksi internet lalu muat ulang halaman ini.'); });
+})();
+</script>
+</body>
+</html>
