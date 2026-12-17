@@ -72,7 +72,7 @@ function section(title, rows) {
       if (!d || !d.ok) { state('no', '\u2715', 'Surat tidak dapat diverifikasi', (d && d.error) || 'Data surat tidak ditemukan.'); return; }
       state('ok', '\u2713', 'Surat Terdaftar', 'Surat ini tercatat resmi di SIMAS-NU MWC NU Sukodono.');
       var dt = $('dt'); dt.innerHTML = '';
-      [section('Data Surat', [row('Jenis', d.jenis), row('Nomor', d.nomor), row('Sifat', d.sifat), row('Lampiran', d.lampiran), row('Hal', d.hal),
+      [section('Data Surat', [row('Jenis', d.jenis), row('Nomor', d.nomor), row('Sifat', d.sifat), row('Lampiran', d.lampiran), row(d.halLabel || 'Hal', d.hal),
          row('Tanggal Surat', [d.hijriyah ? d.hijriyah + ' H' : '', d.tanggal ? d.tanggal + ' M' : ''].filter(Boolean)), row('Kepada', d.kepada)]),
        section('Pelaksanaan', [row('Hari', d.hari), row('Tanggal', d.tanggalAcara), row('Pukul', d.pukul), row('Tempat', d.tempat), row('Acara', d.acara)]),
        section('Penerbit', [row('Instansi', d.instansi), row('Pengurus', d.pengurus)])
