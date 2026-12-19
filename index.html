@@ -65,7 +65,7 @@ html,body{height:100%;background:var(--g);overflow:hidden;font-family:system-ui,
 <script>
 // ===== Satu-satunya pengaturan: URL web app GAS =====
 const GAS_URL = "https://script.google.com/macros/s/AKfycbzqR5_jp1D7U-oqOQn4syZC4ZgNW9Li2xEmb6I50wtnNvxDVnNmrvCvNNHC6Z45Wl7eCg/exec";
-const MIN_SPLASH = 2600; // ms, agar animasi sapaan terlihat
+const MIN_SPLASH = 1200; // ms, agar animasi sapaan terlihat
 
 const h = new Date().getHours();
 const sapa = h < 4 ? "Selamat Malam" : h < 11 ? "Selamat Pagi" : h < 15 ? "Selamat Siang" : h < 18 ? "Selamat Sore" : "Selamat Malam";
@@ -85,9 +85,11 @@ function show(){
     setTimeout(() => { app.classList.add("on"); splash.classList.add("hide"); }, 450);
   }, wait);
 }
-app.addEventListener("load", show);
+// Splash baru hilang setelah aplikasi benar-benar tampil (aplikasi mengirim sinyal 'simas-ready'), sehingga tidak ada layar kosong
+window.addEventListener("message", (e) => { if (e.data === "simas-ready") show(); });
+app.addEventListener("load", () => setTimeout(show, 9000)); // cadangan bila sinyal tidak terkirim
 app.src = GAS_URL;
-setTimeout(show, 15000); // jaga-jaga jika event load tidak terpicu
+setTimeout(show, 25000); // batas tunggu terakhir
 </script>
 </body>
 </html>
