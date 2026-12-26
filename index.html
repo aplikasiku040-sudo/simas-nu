@@ -182,6 +182,12 @@ tr:nth-child(even) td{background:#f8fbf9}
 .modal{position:fixed;inset:0;background:#0006;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}
 .modal.show{display:flex}
 .box{background:#fff;border-radius:14px;padding:18px;width:100%;max-width:480px;max-height:92vh;overflow:auto}
+@media(max-width:899px){   /* HP: kotak form tidak boleh melewati area yang terlihat (bilah browser di bawah menutupi tombol) */
+  .modal:not(#lgm){align-items:flex-start;padding:10px 10px calc(88px + env(safe-area-inset-bottom,0px))}
+  .modal:not(#lgm) .box,.modal:not(#lgm) .box.wide{max-height:calc(100vh - 110px - env(safe-area-inset-bottom,0px));max-height:calc(100dvh - 110px - env(safe-area-inset-bottom,0px));margin:auto 0}
+  .modal:not(#lgm) .box .acts{bottom:-18px;padding-bottom:14px;box-shadow:0 -8px 10px -8px #0002}
+  .modal:not(#lgm) .box .acts button{min-height:44px;flex:1 1 auto}
+}
 .box label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .box small{display:block;margin-top:4px;color:var(--mut);font-size:12px}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
