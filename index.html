@@ -492,8 +492,9 @@ async function submitLogin(){
 }
 function masuk(r){
   AUTH={token:r.token,user:r.user};store.set('s','simasSesi',JSON.stringify({token:r.token,user:r.user}));
-  D=r.d;TTD={};TTDOK=false;closeLogin();buildMenu();authUI();go('dashboard');
+  if(r.d)D=r.d;TTD={};TTDOK=false;closeLogin();buildMenu();authUI();go('dashboard');
   toast('Ahlan wa sahlan, '+r.user.nama+'. Semoga khidmat Anda berkah.');
+  if(!r.d)srun().withSuccessHandler(d=>{if(d){D=d;render()}}).getAllData();   // data lengkap dimuat setelah layar masuk tampil
   if(AUTH.user&&AUTH.user.peran!=='bendahara')srun().withSuccessHandler(u=>{TTD=u||{};TTDOK=true;if(isSet())setPage()}).getTtdList()}
 async function tawarSimpan(u){
   if(akunList().some(a=>a.u===u.username))return;
