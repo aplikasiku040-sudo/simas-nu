@@ -479,7 +479,7 @@ async function submitLogin(){
     return}
   const b=$('lgb');b.disabled=true;b.innerHTML='Memeriksa<span class="mdots"><i></i><i></i><i></i></span>';
   try{const r=viaToken?await pub('loginPerangkat',u,tk):await pub('login',u,p);
-    masuk(r);if(!viaToken)tawarSimpan(r.user)}
+    masuk(r)}
   catch(e){b.disabled=false;b.textContent='Masuk';const m=(e&&e.message)||'Gagal masuk, coba lagi.';
     if(viaToken&&/tidak berlaku/.test(m)){akunSimpan(akunList().filter(x=>x.u!==u));lgManual();err.textContent='Akun tersimpan sudah tidak berlaku. Ketik kata sandi Anda untuk masuk kembali.'}
     else err.textContent=viaToken?m+' Anda juga bisa mengetik kata sandi sendiri.':m}
