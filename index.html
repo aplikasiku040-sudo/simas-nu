@@ -39,8 +39,8 @@ window.google={script:{run:(function(){
 <meta name="apple-mobile-web-app-title" content="SIMAS-NU">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>SIMAS-NU</title>
 <style>
 :root{--g:#006432;--g2:#00863f;--gold:#d4a017;--bg:#f2f7f3;--tx:#1d2b22;--mut:#6b7c72;--w:#fff;--red:#c0392b;--sw:250px}
@@ -1386,7 +1386,7 @@ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
     if(standalone()||tolak()||bar)return;
     bar=document.createElement('div');
     bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:60;max-width:460px;margin:0 auto;background:#006432;color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px #0004;font:14px/1.35 inherit';
-    bar.innerHTML='<img src="/icons/icon-192.png" alt="" style="width:40px;height:40px;border-radius:10px;flex:none"><div style="flex:1">'+html+'</div>'+
+    bar.innerHTML='<img src="/icon-192.png" alt="" style="width:40px;height:40px;border-radius:10px;flex:none"><div style="flex:1">'+html+'</div>'+
       (aksi?'<button id="pwaOk" style="background:#d4a017;color:#1d2b22;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer">Pasang</button>':'')+
       '<button id="pwaX" aria-label="Tutup" style="background:transparent;color:#fff;border:0;font-size:20px;cursor:pointer;padding:4px 6px">&times;</button>';
     document.body.appendChild(bar);

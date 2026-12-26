@@ -1,7 +1,7 @@
 /* Service worker SIMAS-NU: kerangka aplikasi tersimpan di perangkat (bisa dibuka cepat/offline).
    Data tetap diambil dari server (Apps Script); permintaan ke server tidak pernah disimpan di sini. */
 const V = 'simasnu-v2';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
