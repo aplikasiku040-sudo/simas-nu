@@ -84,6 +84,18 @@ h2{color:var(--g);margin-bottom:12px;font-size:20px}
 .card span{font-size:12px;color:var(--mut)}.card h3{font-size:22px;color:var(--g);margin-top:4px}
 .card.gold{border-top-color:var(--gold)}
 .hero{background:linear-gradient(135deg,#00502a,#00863f 62%,#12a85a);color:#fff;border-radius:16px;padding:22px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 4px 14px #00643233}
+.tick{display:flex;align-items:stretch;background:#fff;border:1px solid #dbe7df;border-radius:12px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 4px #0001}
+.tick .tl{flex:none;background:linear-gradient(135deg,#00502a,#00863f);color:#fff;font-size:13px;padding:10px 14px;display:flex;align-items:center;gap:7px;position:relative;z-index:2;box-shadow:4px 0 8px -4px #0003}
+.tick .tl b{font-weight:700}
+.tick .tw2{flex:1;overflow:hidden;white-space:nowrap}
+.tick .tt{display:inline-block;padding:10px 0;animation:mq 90s linear infinite;will-change:transform}
+.tick .tw2:hover .tt,.tick .tw2:active .tt{animation-play-state:paused}
+.tick .grp{display:inline-block}
+.tick .it{display:inline-block;padding:0 28px;font-size:13.5px;color:var(--tx)}
+.tick .it i{font-style:normal;color:#7a5a00;background:#fbf1d3;border-radius:10px;padding:1px 9px;font-size:12px;margin-left:8px;font-weight:700}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.tick .tl b{display:none}.tick .tl{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.tick .tt{animation:none}.tick .tw2{overflow-x:auto}}
 .hero.hg{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:center}
 .hero .sal{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;background:#ffffff26;border-radius:20px;padding:3px 12px;margin-bottom:8px}
 .spot{background:#ffffff1f;border:1px solid #ffffff38;border-radius:14px;padding:14px 16px}
@@ -861,6 +873,53 @@ function startSlides(n){
     sl[i].classList.remove('on');dt[i]&&dt[i].classList.remove('on');
     i=(i+1)%sl.length;sl[i].classList.add('on');{const nx=sl[(i+1)%sl.length].querySelector('img');if(nx)nx.loading='eager'}dt[i]&&dt[i].classList.add('on')},5000)}
 
+// ===== Info berjalan: hari besar keagamaan dan puasa sunnah (dihitung dari kalender Hijriah) =====
+const HJF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
+function hijriParts(d){const p={};HJF.formatToParts(d).forEach(x=>{p[x.type]=parseInt(x.value,10)});return{d:p.day,m:p.month,y:p.year}}
+const HJ_EV=[
+  {k:'muh1',m:1,a:1,b:1,e:'\ud83c\udf19',t:'Tahun Baru Islam 1 Muharram',big:1},
+  {k:'asy',m:1,a:9,b:10,e:'\ud83e\udd32',t:'Puasa Tasu\u2019a dan Asyura (9\u201310 Muharram)'},
+  {k:'mlid',m:3,a:12,b:12,e:'\ud83d\udd4c',t:'Maulid Nabi Muhammad SAW (12 Rabiul Awal)',big:1},
+  {k:'isra',m:7,a:27,b:27,e:'\u2728',t:'Isra\u2019 Mi\u2019raj Nabi Muhammad SAW (27 Rajab)',big:1},
+  {k:'nisf',m:8,a:15,b:15,e:'\ud83c\udf15',t:'Nisfu Sya\u2019ban (15 Sya\u2019ban), perbanyak doa dan puasa'},
+  {k:'ram1',m:9,a:1,b:1,e:'\ud83c\udf19',t:'Awal Ramadhan, mulai puasa wajib sebulan penuh',big:1},
+  {k:'nuz',m:9,a:17,b:17,e:'\ud83d\udcd6',t:'Nuzulul Quran (17 Ramadhan)'},
+  {k:'qdr',m:9,a:21,b:30,e:'\ud83d\udd4b',t:'10 malam terakhir Ramadhan, carilah Lailatul Qadar'},
+  {k:'fit',m:10,a:1,b:1,e:'\ud83c\udf89',t:'Hari Raya Idul Fitri 1 Syawal (tidak boleh berpuasa)',big:1},
+  {k:'syw',m:10,a:2,b:7,e:'\ud83e\udd32',t:'Puasa Syawal 6 hari (mulai 2 Syawal)'},
+  {k:'dz',m:12,a:1,b:8,e:'\ud83e\udd32',t:'Puasa sunnah 1\u20138 Dzulhijjah'},
+  {k:'arf',m:12,a:9,b:9,e:'\ud83e\udd32',t:'Puasa Arafah (9 Dzulhijjah)',big:1},
+  {k:'adh',m:12,a:10,b:10,e:'\ud83d\udc11',t:'Hari Raya Idul Adha 10 Dzulhijjah',big:1},
+  {k:'tsy',m:12,a:11,b:13,e:'\u26a0\ufe0f',t:'Hari Tasyriq (11\u201313 Dzulhijjah), tidak dianjurkan berpuasa'}
+];
+function infoIslami(now){
+  const base=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12),HR=86400000;
+  const hari=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const tg=i=>new Date(base.getTime()+i*HR).toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
+  const when=(a,b)=>a<=0&&b>=0?'sedang berlangsung':a===0?'hari ini':a===1?'besok':a+' hari lagi \u2022 '+tg(a);
+  const grp={};   // kejadian dikelompokkan per rentang tanggal
+  for(let i=0;i<=400;i++){
+    const h=hijriParts(new Date(base.getTime()+i*HR));
+    HJ_EV.forEach(ev=>{if(h.m===ev.m&&h.d>=ev.a&&h.d<=ev.b){const key=ev.k+'-'+h.y;(grp[key]=grp[key]||{ev,a:i,b:i,h}).b=i}});
+    if(h.d>=13&&h.d<=15&&h.m!==9&&h.m!==12){const key='bidh-'+h.y+'-'+h.m;(grp[key]=grp[key]||{ev:{k:'bidh',e:'\ud83c\udf15',t:'Puasa Ayyamul Bidh 13\u201315 '+HJR[h.m-1]},a:i,b:i,h}).b=i}
+  }
+  // hitung mundur sebelum bulan puasa wajib: Ramadhan
+  const list=Object.values(grp).filter(g=>g.b>=0).sort((x,y)=>x.a-y.a);
+  const near=list.filter(g=>g.a<=60||(g.ev.big&&g.a<=170));
+  const items=[];
+  const hn=hijriParts(base),wd=base.getDay();
+  items.push({e:'\ud83d\udcc5',t:'Hari ini '+hari[wd]+', '+hn.d+' '+HJR[hn.m-1]+' '+hn.y+' H',w:''});
+  if(wd===1||wd===4)items.push({e:'\ud83e\udd32',t:'Hari ini sunnah berpuasa '+hari[wd],w:'puasa Senin\u2013Kamis'});
+  else{const nx=wd<1?1:wd<4?4-wd:8-wd,tgt=wd<4?(wd<1?'Senin':'Kamis'):'Senin',n=wd<1?1:wd<4?4-wd:8-wd;
+       items.push({e:'\ud83e\udd32',t:'Puasa sunnah Senin\u2013Kamis berikutnya: hari '+tgt,w:n===1?'besok':n+' hari lagi'})}
+  if(wd===5)items.push({e:'\ud83d\udd4c',t:'Hari Jumat: perbanyak shalawat, baca Surat Al-Kahfi, dan bersedekah',w:''});
+  if(hn.m===7)items.push({e:'\ud83d\udd4a\ufe0f',t:'Bulan Rajab, salah satu bulan haram yang mulia',w:''});
+  if(hn.m===8)items.push({e:'\ud83c\udf3f',t:'Bulan Sya\u2019ban, persiapkan diri menyambut Ramadhan',w:''});
+  if(hn.m===9)items.push({e:'\ud83c\udf19',t:'Bulan Ramadhan: puasa wajib, perbanyak tadarus dan sedekah',w:''});
+  list.forEach(g=>{if(!near.includes(g))return;const ev=g.ev;items.push({e:ev.e,t:ev.t,w:when(g.a,g.b),big:ev.big,now:g.a<=0})});
+  const html=items.map(x=>`<span class="it">${x.e} ${esc(x.t)}${x.w?`<i>${esc(x.w)}</i>`:''}</span>`).join('');
+  const chars=items.reduce((n,x)=>n+x.t.length+(x.w||'').length+6,0),dur=Math.max(40,Math.round(chars/8));
+  return `<div class="tick" title="Perkiraan berdasarkan kalender Hijriah; penetapan resmi Kemenag RI dapat berbeda 1 hari."><span class="tl">\ud83d\udd4c<b>Info Islami</b></span><div class="tw2"><div class="tt" style="animation-duration:${dur}s"><span class="grp">${html}</span><span class="grp">${html}</span></div></div></div>`}
 function dash(){
   const s=sum(),now=new Date(),cy=String(now.getFullYear()),today=now.toISOString().slice(0,10),yr=dyr;
   const mx=yr===cy?now.getMonth():11;
@@ -892,6 +951,7 @@ function dash(){
    <p><b>SIMAS-NU</b> adalah aplikasi terpadu MWC NU Sukodono untuk mengelola administrasi surat menyurat, keuangan, agenda, dan dokumentasi kegiatan secara tertib, cepat, dan transparan.</p>
    <div class="acr">${[['S','Sistem'],['I','Informasi'],['M','Manajemen'],['A','Administrasi'],['S','Sukodono'],['NU','Nahdlatul Ulama']].map(x=>`<div class="ac"><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
    <span class="mt">${esc(motto)}</span></div>
+  ${infoIslami(now)}
   <div class="cards">
    <div class="card sc"><div class="si2">\ud83d\udce9</div><div><span>Surat Masuk</span><h3>${arM}</h3><small class="sb">Tahun ${yr}: ${tsm} \u2022 Bulan ini: ${smB}</small></div></div>
    <div class="card sc"><div class="si2">\ud83d\udce4</div><div><span>Surat Keluar</span><h3>${arK}</h3><small class="sb">Tahun ${yr}: ${tsk} \u2022 Bulan ini: ${skB}</small></div></div>
