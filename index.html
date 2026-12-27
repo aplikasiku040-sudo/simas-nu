@@ -84,6 +84,29 @@ h2{color:var(--g);margin-bottom:12px;font-size:20px}
 .card span{font-size:12px;color:var(--mut)}.card h3{font-size:22px;color:var(--g);margin-top:4px}
 .card.gold{border-top-color:var(--gold)}
 .hero{background:linear-gradient(135deg,#00502a,#00863f 62%,#12a85a);color:#fff;border-radius:16px;padding:22px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:0 4px 14px #00643233}
+.hero.hg{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:center}
+.hero .sal{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;background:#ffffff26;border-radius:20px;padding:3px 12px;margin-bottom:8px}
+.spot{background:#ffffff1f;border:1px solid #ffffff38;border-radius:14px;padding:14px 16px}
+.spot small{display:block;font-size:11px;letter-spacing:.6px;opacity:.9;font-weight:700;margin-bottom:6px}
+.spot b{display:block;font-size:17px;line-height:1.3;margin-bottom:6px}
+.spot span{display:block;font-size:13px;opacity:.95;line-height:1.5}
+.spot em{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;background:var(--gold);color:#1d2b22;border-radius:12px;padding:2px 10px;font-weight:700}
+@media(max-width:899px){.hero.hg{grid-template-columns:1fr;gap:14px}}
+.cards .card.sc{display:flex;gap:12px;align-items:center}
+.si2{flex:none;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#e6f2ea}
+.card.gold .si2{background:#fbf1d3}
+.cdb{margin-left:auto;flex:none;font-size:11.5px;font-weight:700;background:#fbf1d3;color:#7a5a00;border-radius:12px;padding:3px 10px;white-space:nowrap}
+.cdb.hi{background:var(--g);color:#fff}
+.alist{list-style:none;margin:8px 0 0;padding:0}
+.alist li{display:flex;gap:11px;align-items:center;padding:9px 0;border-bottom:1px solid #edf2ee}
+.alist li:last-child{border-bottom:0}
+.alist .ai{flex:none;width:36px;height:36px;border-radius:10px;background:#e6f2ea;display:flex;align-items:center;justify-content:center;font-size:18px}
+.alist b{display:block;font-size:13.5px;line-height:1.3}
+.alist small{color:var(--mut);font-size:12px}
+.alist .at{margin-left:auto;flex:none;font-size:11.5px;color:var(--mut);white-space:nowrap}
+.rg{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #edf2ee;font-size:13.5px}
+.rg b{color:var(--g);font-size:15px}
+.prg{height:9px;background:#f3e3b3;border-radius:6px;overflow:hidden;margin:6px 0 4px}.prg i{display:block;height:100%;background:linear-gradient(90deg,#00863f,#12a85a);border-radius:6px}
 .hero:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:#ffffff14}
 .hero:after{content:"";position:absolute;right:70px;bottom:-90px;width:180px;height:180px;border-radius:50%;background:#d4a01733}
 .hero>*{position:relative;z-index:1}
@@ -158,7 +181,7 @@ h2{color:var(--g);margin-bottom:12px;font-size:20px}
 .mdots.g i{background:var(--g)}
 .syncb{position:fixed;right:16px;bottom:18px;z-index:70;background:var(--g);color:#fff;border-radius:28px;padding:10px 18px;font-size:13px;align-items:center;gap:10px;box-shadow:0 8px 22px #0004;animation:pop .25s ease}
 .syncb .mdots{margin:0}
-@media(max-width:899px){.syncb{bottom:76px;right:12px}}
+@media(max-width:899px){.syncb{bottom:90px;right:12px}}
 .jni{background:#e6f2ea;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--g);margin-top:10px;line-height:1.55}.jni b{color:#00502a}.jni small{display:block;margin-top:6px;color:var(--mut)}
 .box.wide{max-width:1300px;width:98vw;padding:0;display:grid;grid-template-columns:minmax(360px,470px) 1fr;overflow:hidden;max-height:94vh}
 .box.wide .mlf{padding:18px;overflow:auto;max-height:94vh}
@@ -240,13 +263,16 @@ a.lk{color:var(--g2);font-weight:600}
   .side{display:none!important}
   .burger{display:none}
   .top{padding:0 16px}
-  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
-  .bn{display:flex;position:fixed;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;border-top:3px solid var(--gold);box-shadow:0 -2px 12px #0002;z-index:45}
-  .bn button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:12px;color:var(--mut);cursor:pointer}
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  .bn{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:transparent;border:0;box-shadow:none;z-index:45;pointer-events:none}
+  .bn button{pointer-events:auto;flex:1;height:52px;border:1px solid #dbe7df;border-radius:16px;background:#fff;box-shadow:0 4px 14px #00000028;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-size:11.5px;color:var(--mut);cursor:pointer}
+  .bn .circ{width:26px;height:26px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center}
+  .bn button.out .circ{background:var(--red)}
+  .bn .circ svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
   .bn button i{font-style:normal;font-size:22px;line-height:1}
-  .bn button.on{background:var(--g);color:#fff;font-weight:600}
-  .bn button.cls{background:var(--red);color:#fff;font-weight:600}
-  .sheet{display:block;position:fixed;left:0;right:0;bottom:calc(65px + env(safe-area-inset-bottom,0px));background:#fff;border-radius:18px 18px 0 0;padding:18px 16px 16px;z-index:44;transform:translateY(110%);visibility:hidden;transition:transform .28s,visibility .28s;box-shadow:0 -6px 24px #0003}
+  .bn button.on{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}
+  .bn button.cls{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+  .sheet{display:block;position:fixed;left:0;right:0;bottom:calc(78px + env(safe-area-inset-bottom,0px));background:#fff;border-radius:18px 18px 0 0;padding:18px 16px 16px;z-index:44;transform:translateY(110%);visibility:hidden;transition:transform .28s,visibility .28s;box-shadow:0 -6px 24px #0003}
   .sheet.open{transform:none;visibility:visible}
   table{min-width:0;font-size:13px}
   th,td{padding:8px 6px}
@@ -292,7 +318,7 @@ a.lk{color:var(--g2);font-weight:600}
 <nav class="bn" id="bn">
   <button id="bnd" onclick="go('dashboard')"><i>&#x1F3E0;</i><span>Dashboard</span></button>
   <button id="bnm" onclick="toggleSheet()"><i id="bni">&#x2630;</i><span id="bnt">Menu</span></button>
-  <button id="bna" onclick="authClick()"><i id="bnai">&#x1F511;</i><span id="bnat">Masuk</span></button>
+  <button id="bna" onclick="authClick()"><span class="circ" id="bnai"></span><span id="bnat">Masuk</span></button>
 </nav>
 <header class="top">
   <button class="burger" onclick="toggleMenu()" aria-label="Menu">&#9776;</button>
@@ -447,7 +473,7 @@ function authUI(){const b=$('authBtn'),u=AUTH.user,n=$('autn');
   b.className=u?'on':'';b.innerHTML=u?IC_OUT:IC_IN;b.title=u?'Keluar':'Masuk';b.setAttribute('aria-label',b.title);
   if(u){n.style.display='';n.innerHTML='<b>'+esc(u.nama)+'</b>'+esc(peranL(u.peran))}else n.style.display='none';
   $('bnm').style.display=u?'':'none';
-  {const a=$('bna');a.className=u?'out':'';$('bnai').innerHTML=u?'&#x1F6AA;':'&#x1F511;';$('bnat').textContent=u?'Keluar':'Masuk'}
+  {const a=$('bna');a.className=u?'out':'';$('bnai').innerHTML=u?IC_OUT:IC_IN;$('bnat').textContent=u?'Keluar':'Masuk'}
   document.querySelectorAll('.eye').forEach(e=>{if(!e.innerHTML)e.innerHTML=IC_EYE});lgLogo()}
 function lgLogo(){const e=$('lgi');if(LOGO){e.className='lgi logo';e.innerHTML='<img src="'+LOGO+'" alt="Logo NU">'}else{e.className='lgi';e.innerHTML=IC_IN}}
 function authClick(){AUTH.user?konfirmKeluar():openLogin()}
@@ -853,23 +879,35 @@ function dash(){
   const tsm=sm.reduce((a,b)=>a+b,0),tsk=sk.reduce((a,b)=>a+b,0),tst=tsm+tsk;
   const arM=(D.arsip||[]).filter(r=>r.Jenis==='Surat Masuk').length,arK=(D.arsip||[]).filter(r=>r.Jenis==='Surat Keluar').length;
   const fmtR=v=>rp(v),pct=v=>tst?Math.round(v/tst*100):0;
+  const hr=now.getHours(),salam=hr<4?'Selamat dini hari':hr<11?'Selamat pagi':hr<15?'Selamat siang':hr<18?'Selamat sore':'Selamat malam';
+  const hj=hijriStr(now),mon=today.slice(0,7);
+  const dayDiff=a=>Math.round((new Date(String(a.Tanggal)+'T00:00:00')-new Date(today+'T00:00:00'))/864e5);
+  const cd=n=>n<=0?'Hari ini':n===1?'Besok':n+' hari lagi';
+  const agAll=D.agenda||[],agToday=agAll.filter(a=>String(a.Tanggal)===today),nextAg=ag[0];
+  const arB=(D.arsip||[]).filter(r=>String(r.Tanggal).slice(0,7)===mon);
+  const smB=arB.filter(r=>r.Jenis!=='Surat Keluar').length,skB=arB.filter(r=>r.Jenis==='Surat Keluar').length;
+  let pmB=0,pkB=0;(D.keuangan||[]).forEach(r=>{if(String(r.Tanggal).slice(0,7)!==mon)return;const n=Number(r.Nominal)||0;r.Jenis==='Pemasukan'?pmB+=n:pkB+=n});
+  const agB=agAll.filter(a=>String(a.Tanggal).slice(0,7)===mon).length;
+  const spot=agToday.length?`<div class="spot"><small>\ud83d\udccc SOROTAN HARI INI</small><b>${esc(agToday[0].Kegiatan)}</b><span>\ud83d\udd52 ${esc(agToday[0].Waktu||'-')}<br>\ud83d\udccd ${esc(agToday[0].Tempat||'-')}</span>${agToday.length>1?`<em>+${agToday.length-1} agenda lain hari ini</em>`:''}</div>`
+    :nextAg?`<div class="spot"><small>\ud83d\udccc AGENDA BERIKUTNYA \u2022 ${cd(dayDiff(nextAg)).toUpperCase()}</small><b>${esc(nextAg.Kegiatan)}</b><span>\ud83d\udcc5 ${esc(tgl(nextAg.Tanggal))} \u2022 ${esc(nextAg.Waktu||'-')}<br>\ud83d\udccd ${esc(nextAg.Tempat||'-')}</span></div>`
+    :`<div class="spot"><small>\ud83d\udccc SOROTAN</small><b>Belum ada agenda mendatang</b><span>Agenda yang ditambahkan akan tampil di sini.</span></div>`;
   const F=[['\ud83d\uddc2\ufe0f','Arsip Surat Tertata','Surat masuk dan surat keluar tersimpan rapi, mudah dicari, lengkap dengan berkas PDF.'],
     ['\u2709\ufe0f','Surat Otomatis','Nomor, bulan, dan tanggal terisi otomatis, lalu cetak PDF dengan kop resmi.'],
     ['\ud83d\udcb0','Keuangan Transparan','Pemasukan, pengeluaran, dan saldo tercatat jelas dengan laporan PDF siap dibagikan.'],
     ['\ud83d\udcc5','Agenda dan Dokumentasi','Jadwal kegiatan dan foto dokumentasi terkumpul dalam satu tempat.'],
     ['\u270d\ufe0f','Tanda Tangan Digital','Pilihan tanda tangan dan stempel digital pada surat, atau tetap manual.'],
     ['\u2601\ufe0f','Mudah Diakses','Data tersimpan di Google Spreadsheet dan Drive, bisa dibuka dari HP maupun komputer.']];
-  let h=`<div class="hero"><h2>Assalamu'alaikum${AUTH.user?', '+esc(AUTH.user.nama):''} \ud83d\udc4b</h2><div class="dt">${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+  let h=`<div class="hero hg"><div><span class="sal">${salam}</span><h2>Assalamu'alaikum${AUTH.user?', '+esc(AUTH.user.nama):''} \ud83d\udc4b</h2><div class="dt">${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${hj?' \u2022 '+hj+' H':''}</div>
    <p><b>SIMAS-NU</b> adalah aplikasi terpadu MWC NU Sukodono untuk mengelola administrasi surat menyurat, keuangan, agenda, dan dokumentasi kegiatan secara tertib, cepat, dan transparan.</p>
    <div class="acr">${[['S','Sistem'],['I','Informasi'],['M','Manajemen'],['A','Administrasi'],['S','Sukodono'],['NU','Nahdlatul Ulama']].map(x=>`<div class="ac"><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
-   <span class="mt">${esc(motto)}</span></div>
-  @@R2@@
+   <span class="mt">${esc(motto)}</span></div>${spot}</div>
   <div class="cards">
-   <div class="card"><span>\ud83d\udce9 Surat Masuk</span><h3>${arM}</h3><small class="sb">Tahun ${yr}: ${tsm}</small></div>
-   <div class="card"><span>\ud83d\udce4 Surat Keluar</span><h3>${arK}</h3><small class="sb">Tahun ${yr}: ${tsk}</small></div>
-   <div class="card gold"><span>\ud83d\udcb0 Saldo Kas</span><h3>${rp(s.i-s.o)}</h3><small class="sb">Masuk ${shortRp(s.i)} \u2022 Keluar ${shortRp(s.o)}</small></div>
-   <div class="card"><span>\ud83d\udcc5 Agenda</span><h3>${(D.agenda||[]).length}</h3><small class="sb">Mendatang: ${(D.agenda||[]).filter(a=>String(a.Tanggal)>=today).length}</small></div></div>
-  <div class="dh"><h2>\ud83d\udca1 Manfaat SIMAS-NU</h2></div><div class="feats">${F.map(f=>`<div class="ft"><i>${f[0]}</i><b>${f[1]}</b><small>${f[2]}</small></div>`).join('')}</div>
+   <div class="card sc"><div class="si2">\ud83d\udce9</div><div><span>Surat Masuk</span><h3>${arM}</h3><small class="sb">Tahun ${yr}: ${tsm} \u2022 Bulan ini: ${smB}</small></div></div>
+   <div class="card sc"><div class="si2">\ud83d\udce4</div><div><span>Surat Keluar</span><h3>${arK}</h3><small class="sb">Tahun ${yr}: ${tsk} \u2022 Bulan ini: ${skB}</small></div></div>
+   <div class="card gold sc"><div class="si2">\ud83d\udcb0</div><div><span>Saldo Kas</span><h3>${rp(s.i-s.o)}</h3><small class="sb">Masuk ${shortRp(s.i)} \u2022 Keluar ${shortRp(s.o)}</small></div></div>
+   <div class="card sc"><div class="si2">\ud83d\udcc5</div><div><span>Agenda</span><h3>${agAll.length}</h3><small class="sb">Mendatang: ${agAll.filter(a=>String(a.Tanggal)>=today).length} \u2022 Hari ini: ${agToday.length}</small></div></div></div>
+  @@R2@@
+  @@RA@@
   <div class="dh"><h2>\ud83d\udcca Grafik Tahun ${yr}</h2><select class="fl" onchange="dyr=this.value;dash()">${yrs.map(y=>`<option value="${y}" ${y===yr?'selected':''}>${y}</option>`).join('')}</select></div>
   <div class="card" style="margin-bottom:14px"><h2 style="font-size:16px;margin-bottom:2px">Arus Kas Bulanan</h2>
    <div class="chips"><div class="dchip up">Pemasukan<b>${fmtR(tm)}</b></div><div class="dchip dn">Pengeluaran<b>${fmtR(tk)}</b></div><div class="dchip ${sel>=0?'up':'dn'}">${sel>=0?'Surplus':'Defisit'}<b>${fmtR(Math.abs(sel))}</b></div><div class="dchip">Saldo akhir<b>${fmtR(sal[mx])}</b></div></div>
@@ -880,13 +918,28 @@ function dash(){
    ${tst?barChart(BLNS,[{name:'Surat Masuk',vals:sm,grad:'gG'},{name:'Surat Keluar',vals:sk,grad:'gY'}],null,v=>Math.round(v)===v?v:'',v=>v+' surat'):'<div class="empty">Belum ada data surat pada tahun ini</div>'}</div>
    <div class="card"><h2 style="font-size:16px;margin-bottom:6px">Proporsi Surat ${yr}</h2><div class="dnt">${donut([tsm,tsk],['#00863f','#d4a017'],tst,'surat')}
     <div class="lgd" style="flex-direction:column;gap:6px;align-self:stretch"><span><i style="background:#00863f"></i>Surat Masuk: <b>${tsm}</b> (${pct(tsm)}%)</span><span><i style="background:#d4a017"></i>Surat Keluar: <b>${tsk}</b> (${pct(tsk)}%)</span></div></div></div></div>
+  <div class="dh"><h2>\ud83d\udca1 Manfaat SIMAS-NU</h2></div><div class="feats">${F.map(f=>`<div class="ft"><i>${f[0]}</i><b>${f[1]}</b><small>${f[2]}</small></div>`).join('')}</div>
   `;
   let r2=`<div class="dgrid2"><div class="card"><h2 style="font-size:16px">\ud83d\udcc5 Agenda Mendatang</h2><ul class="list">`;
-  r2+=ag.length?ag.map(a=>{const d=String(a.Tanggal).split('-');return`<li style="display:flex;gap:12px;align-items:center"><div class="dtb"><b>${esc(d[2]||'')}</b><span>${BLNS[(+d[1]||1)-1]}</span></div><div><b>${esc(a.Kegiatan)}</b><br><small>${esc(a.Waktu)} \u2022 ${esc(a.Tempat)}</small></div></li>`}).join(''):'<li style="color:var(--mut)">Tidak ada agenda mendatang</li>';
+  r2+=ag.length?ag.map(a=>{const d=String(a.Tanggal).split('-');return`<li style="display:flex;gap:12px;align-items:center"><div class="dtb"><b>${esc(d[2]||'')}</b><span>${BLNS[(+d[1]||1)-1]}</span></div><div><b>${esc(a.Kegiatan)}</b><br><small>${esc(a.Waktu)} \u2022 ${esc(a.Tempat)}</small></div><span class="cdb${dayDiff(a)<=0?' hi':''}">${cd(dayDiff(a))}</span></li>`}).join(''):'<li style="color:var(--mut)">Tidak ada agenda mendatang</li>';
   r2+=`</ul></div>`+(AUTH.user?slideCard()
    :`<div class="card gold"><h2 style="font-size:16px">\ud83d\udd10 Khusus Pengurus</h2><small style="color:var(--mut);line-height:1.5">Masuk dengan akun admin untuk membuat surat, mengelola arsip, keuangan, dan agenda.</small>
    <div class="qa" style="grid-template-columns:1fr"><button class="btn" onclick="openLogin()">Masuk Sekarang</button></div></div>`)+`</div>`;
-  $('main').innerHTML='<div class="dashw">'+h.replace('@@R2@@',r2)+'</div>';
+  let ra='';
+  if(AUTH.user){
+    const act=[];
+    (D.arsip||[]).forEach(r=>act.push({t:String(r.Tanggal),ic:r.Jenis==='Surat Keluar'?'\ud83d\udce4':'\ud83d\udce9',a:(r.Jenis||'Surat')+(r.Perihal?': '+r.Perihal:''),b:[r['No Surat'],r['Asal/Tujuan']].filter(Boolean).join(' \u2022 ')}));
+    (D.keuangan||[]).forEach(r=>act.push({t:String(r.Tanggal),ic:r.Jenis==='Pemasukan'?'\ud83d\udcb5':'\ud83e\uddfe',a:(r.Jenis||'')+': '+(r.Uraian||''),b:rp(r.Nominal)}));
+    agAll.forEach(r=>act.push({t:String(r.Tanggal),ic:'\ud83d\udcc5',a:'Agenda: '+(r.Kegiatan||''),b:[r.Waktu,r.Tempat].filter(Boolean).join(' \u2022 ')}));
+    act.sort((x,y)=>y.t.localeCompare(x.t));
+    const rec=act.filter(x=>x.t<=today).slice(0,6),pk=pmB?Math.min(100,Math.round(pkB/pmB*100)):0;
+    ra=`<div class="dgrid2"><div class="card"><h2 style="font-size:16px">\ud83d\udd52 Aktivitas Terbaru</h2>
+      ${rec.length?`<ul class="alist">${rec.map(x=>`<li><div class="ai">${x.ic}</div><div style="min-width:0"><b>${esc(x.a)}</b><small>${esc(x.b)}</small></div><span class="at">${esc(tgl(x.t))}</span></li>`).join('')}</ul>`:'<div class="empty">Belum ada aktivitas</div>'}</div>
+     <div class="card gold"><h2 style="font-size:16px">\ud83d\uddd3\ufe0f Ringkasan ${MON[now.getMonth()]} ${cy}</h2>
+      <div class="rg"><span>\ud83d\udce9 Surat masuk</span><b>${smB}</b></div><div class="rg"><span>\ud83d\udce4 Surat keluar</span><b>${skB}</b></div><div class="rg"><span>\ud83d\udcc5 Kegiatan bulan ini</span><b>${agB}</b></div>
+      <div class="rg"><span>\ud83d\udcb5 Pemasukan</span><b>${rp(pmB)}</b></div><div class="rg" style="border-bottom:0"><span>\ud83e\uddfe Pengeluaran</span><b style="color:var(--red)">${rp(pkB)}</b></div>
+      <div class="prg"><i style="width:${pk}%"></i></div><small style="color:var(--mut)">${pmB?pk+'% dari pemasukan bulan ini terpakai':'Belum ada pemasukan bulan ini'}</small></div></div>`}
+  $('main').innerHTML='<div class="dashw">'+h.replace('@@R2@@',r2).replace('@@RA@@',ra)+'</div>';
 }
 
 function fmtMoney(el){const d=el.value.replace(/\D/g,'');el.value=d?d.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):''}
@@ -1393,7 +1446,7 @@ if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
   function tampil(html,aksi){
     if(standalone()||tolak()||bar)return;
     bar=document.createElement('div');
-    bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:60;max-width:460px;margin:0 auto;background:#006432;color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px #0004;font:14px/1.35 inherit';
+    bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:60;max-width:460px;margin:0 auto;background:#006432;color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px #0004;font:14px/1.35 inherit';
     bar.innerHTML='<img src="/icon-192.png" alt="" style="width:40px;height:40px;border-radius:10px;flex:none"><div style="flex:1">'+html+'</div>'+
       (aksi?'<button id="pwaOk" style="background:#d4a017;color:#1d2b22;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer">Pasang</button>':'')+
       '<button id="pwaX" aria-label="Tutup" style="background:transparent;color:#fff;border:0;font-size:20px;cursor:pointer;padding:4px 6px">&times;</button>';
