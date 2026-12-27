@@ -95,6 +95,26 @@ h2{color:var(--g);margin-bottom:12px;font-size:20px}
 .tick .it i{font-style:normal;color:#7a5a00;background:#fbf1d3;border-radius:10px;padding:1px 9px;font-size:12px;margin-left:8px;font-weight:700}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:600px){.tick .tl b{display:none}.tick .tl{padding:10px 12px}}
+.sholat .snx{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#00502a,#00863f);color:#fff;border-radius:14px;padding:14px 16px;margin:10px 0 12px}
+.snx .nl{display:block;font-size:12px;color:#dff2e5!important;opacity:1}
+.snx b{display:block;font-size:30px;line-height:1.15;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.snx .rt{text-align:right}.snx .rt strong{display:block;font-size:22px;color:#ffd75e;font-variant-numeric:tabular-nums}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.st{background:#f3f8f4;border:1px solid #e1ece4;border-radius:12px;padding:8px 4px;text-align:center}
+.st span{display:block;font-size:12px;color:var(--mut)}.st b{font-size:16px;color:var(--g);font-variant-numeric:tabular-nums}
+.st.sm{background:#fafcfa}.st.sm b{font-size:14px;color:#51665a}
+.st.ps{opacity:.55}
+.st.now{background:var(--g);border-color:var(--g)}.st.now span,.st.now b{color:#fff}
+.st.nx{background:#fbf1d3;border-color:var(--gold)}.st.nx b{color:#7a5a00}.st.nx span{color:#7a5a00}
+.sft{display:block;margin-top:10px;color:var(--mut);font-size:11.5px;line-height:1.45}
+@media(max-width:600px){.snx b{font-size:26px}.sgrid{grid-template-columns:repeat(4,1fr);gap:6px}.st b{font-size:14px}.st span{font-size:11px}}
+.spot .sa{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #ffffff30}
+.spot .sa:first-of-type{border-top:0;padding-top:2px}
+.spot .db{flex:none;width:44px;text-align:center;background:#ffffff26;border-radius:10px;padding:4px 0}
+.spot .db b{display:block;font-size:17px;margin:0;line-height:1.1}.spot .db span{font-size:10.5px;opacity:.9}
+.spot .sa b{font-size:14px;margin:0 0 2px}.spot .sa>div:nth-child(2){min-width:0}
+.spot .sa>div:nth-child(2) span{font-size:12px;opacity:.9}
+.spot .sa em{margin:0 0 0 auto;flex:none;white-space:nowrap;font-size:11.5px;padding:2px 9px}
 .hero.hg{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:center}
 .hero .sal{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;background:#ffffff26;border-radius:20px;padding:3px 12px;margin-bottom:8px}
 .spot{background:#ffffff1f;border:1px solid #ffffff38;border-radius:14px;padding:14px 16px}
@@ -919,6 +939,51 @@ function infoIslami(now){
   const html=items.map(x=>`<span class="it">${x.e} ${esc(x.t)}${x.w?`<i>${esc(x.w)}</i>`:''}</span>`).join('');
   const chars=items.reduce((n,x)=>n+x.t.length+(x.w||'').length+6,0),dur=Math.max(40,Math.round(chars/8));
   return `<div class="tick" title="Perkiraan berdasarkan kalender Hijriah; penetapan resmi Kemenag RI dapat berbeda 1 hari."><span class="tl">\ud83d\udd4c<b>Info Islami</b></span><div class="tw2"><div class="tt" style="animation-duration:${dur}s"><span class="grp">${html}</span><span class="grp">${html}</span></div></div></div>`}
+// ===== Jadwal sholat wilayah Sragen (perhitungan astronomis, parameter Kemenag RI: Subuh 20\u00b0, Isya 18\u00b0, ihtiyath +2 menit) =====
+const SRG={lat:-7.4264,lng:111.0206,tz:7};
+const _r=Math.PI/180,dsin=x=>Math.sin(x*_r),dcos=x=>Math.cos(x*_r),dtan=x=>Math.tan(x*_r);
+const darcsin=x=>Math.asin(x)/_r,darccos=x=>Math.acos(Math.max(-1,Math.min(1,x)))/_r,darccot=x=>Math.atan(1/x)/_r,darctan2=(y,x)=>Math.atan2(y,x)/_r;
+const fixa=a=>{a=a-360*Math.floor(a/360);return a},fixh=a=>{a=a-24*Math.floor(a/24);return a};
+function julian(y,m,d){if(m<=2){y-=1;m+=12}const A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(jd){const D=jd-2451545.0,g=fixa(357.529+0.98560028*D),q=fixa(280.459+0.98564736*D),L=fixa(q+1.915*dsin(g)+0.020*dsin(2*g)),e=23.439-0.00000036*D,RA=darctan2(dcos(e)*dsin(L),dcos(L))/15;return{decl:darcsin(dsin(e)*dsin(L)),eqt:q/15-fixh(RA)}}
+function hitungSholat(y,m,d){
+  const J=julian(y,m,d)-SRG.lng/360;
+  const mid=t=>fixh(12-sunPos(J+t).eqt);
+  const ang=(a,t,ccw)=>{const dec=sunPos(J+t).decl,v=darccos((-dsin(a)-dsin(dec)*dsin(SRG.lat))/(dcos(dec)*dcos(SRG.lat)))/15;return mid(t)+(ccw?-v:v)};
+  const asr=(f,t)=>{const dec=sunPos(J+t).decl;return ang(-darccot(f+dtan(Math.abs(SRG.lat-dec))),t)};
+  let t={fajr:5,sunrise:6,dhuha:7,dhuhr:12,asr:13,sunset:18,isha:18};
+  for(let i=0;i<2;i++){const f=k=>t[k]/24;
+    t={fajr:ang(20,f('fajr'),true),sunrise:ang(0.833,f('sunrise'),true),dhuha:ang(-4.5,f('dhuha'),true),dhuhr:mid(f('dhuhr')),asr:asr(1,f('asr')),sunset:ang(0.833,f('sunset')),isha:ang(18,f('isha'))}}
+  const sh=SRG.tz-SRG.lng/15,ih=2/60;
+  return{imsak:t.fajr+sh+ih-10/60,subuh:t.fajr+sh+ih,terbit:t.sunrise+sh-ih,dhuha:t.dhuha+sh,dzuhur:t.dhuhr+sh+ih,ashar:t.asr+sh+ih,maghrib:t.sunset+sh+ih,isya:t.isha+sh+ih}}
+const SH_NAMA={imsak:'Imsak',subuh:'Subuh',terbit:'Terbit',dhuha:'Dhuha',dzuhur:'Dzuhur',ashar:'Ashar',maghrib:'Maghrib',isya:'Isya'};
+const SH_WAJIB=['subuh','dzuhur','ashar','maghrib','isya'];
+let SHT=null,SHNEXT=0;
+function jamStr(h){h=fixh(h);let H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H=(H+1)%24;M=0}return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')}
+function sholatData(){
+  const w=new Date(Date.now()+SRG.tz*36e5),Y=w.getUTCFullYear(),M=w.getUTCMonth()+1,Dd=w.getUTCDate();
+  const abs=(y,m,d,h)=>Date.UTC(y,m-1,d)+(h-SRG.tz)*36e5,now=Date.now();
+  const t=hitungSholat(Y,M,Dd),rows=Object.keys(SH_NAMA).map(k=>({k,n:SH_NAMA[k],h:t[k],ms:abs(Y,M,Dd,t[k])}));
+  let nx=rows.find(r=>SH_WAJIB.includes(r.k)&&r.ms>now),tomorrow=false;
+  if(!nx){const b=new Date(Date.UTC(Y,M-1,Dd+1)),t2=hitungSholat(b.getUTCFullYear(),b.getUTCMonth()+1,b.getUTCDate());nx={k:'subuh',n:'Subuh',h:t2.subuh,ms:abs(b.getUTCFullYear(),b.getUTCMonth()+1,b.getUTCDate(),t2.subuh)};tomorrow=true}
+  const cur=rows.filter(r=>SH_WAJIB.includes(r.k)&&r.ms<=now).pop();
+  return{rows,nx,cur:cur?cur.k:(tomorrow?'isya':null),tomorrow,now}}
+function sholatInner(){
+  const d=sholatData();SHNEXT=d.nx.ms;
+  const tile=r=>{const wajib=SH_WAJIB.includes(r.k),cls=[wajib?'':'sm',r.k===d.nx.k&&!d.tomorrow||(d.tomorrow&&r.k==='subuh')?'nx':(r.k===d.cur?'now':(r.ms<d.now?'ps':''))].join(' ');return`<div class="st ${cls}"><span>${r.n}</span><b>${jamStr(r.h)}</b></div>`};
+  const tg=new Date(Date.now()+SRG.tz*36e5).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+  return`<h2 style="font-size:16px">\ud83d\udd4b Jadwal Sholat <small style="font-weight:500;color:var(--mut);font-size:12.5px">Sragen \u2022 WIB</small></h2>
+   <div class="snx"><div><span class="nl">Menuju ${d.nx.n}${d.tomorrow?' (besok)':''}</span><b id="shCd">--:--:--</b></div><div class="rt"><strong>${jamStr(d.nx.h)}</strong><span class="nl">${tg}</span></div></div>
+   <div class="sgrid">${d.rows.map(tile).join('')}</div>
+   <small class="sft">Perkiraan perhitungan wilayah Sragen (Subuh 20\u00b0, Isya 18\u00b0, ihtiyath 2 menit). Jadwal resmi Kemenag dapat berbeda 1\u20132 menit.</small>`}
+function sholatCard(){return`<div class="card gold sholat" id="shCard">${sholatInner()}</div>`}
+function tickSholat(){
+  const el=document.getElementById('shCd');if(!el){clearInterval(SHT);SHT=null;return}
+  let rem=SHNEXT-Date.now();
+  if(rem<=0){const c=document.getElementById('shCard');if(c){c.innerHTML=sholatInner()}rem=SHNEXT-Date.now();}
+  rem=Math.max(0,Math.floor(rem/1000));const H=Math.floor(rem/3600),M=Math.floor(rem%3600/60),S=rem%60;
+  document.getElementById('shCd').textContent=String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')+':'+String(S).padStart(2,'0')}
+function startSholat(){clearInterval(SHT);SHT=setInterval(tickSholat,1000);tickSholat()}
 function dash(){
   const s=sum(),now=new Date(),cy=String(now.getFullYear()),today=now.toISOString().slice(0,10),yr=dyr;
   const mx=yr===cy?now.getMonth():11;
@@ -946,10 +1011,11 @@ function dash(){
   const smB=arB.filter(r=>r.Jenis!=='Surat Keluar').length,skB=arB.filter(r=>r.Jenis==='Surat Keluar').length;
   let pmB=0,pkB=0;(D.keuangan||[]).forEach(r=>{if(String(r.Tanggal).slice(0,7)!==mon)return;const n=Number(r.Nominal)||0;r.Jenis==='Pemasukan'?pmB+=n:pkB+=n});
   const agB=agAll.filter(a=>String(a.Tanggal).slice(0,7)===mon).length;
-  let h=`<div class="hero"><span class="sal">${salam}</span><h2>Assalamu'alaikum${AUTH.user?', '+esc(AUTH.user.nama):''} \ud83d\udc4b</h2><div class="dt">${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${hj?' \u2022 '+hj+' H':''}</div>
+  const spot=`<div class="spot"><small>\ud83d\udccc SOROTAN \u2022 AGENDA MENDATANG</small>${ag.length?ag.slice(0,3).map(a=>{const dd=String(a.Tanggal).split('-');return`<div class="sa"><div class="db"><b>${esc(dd[2]||'')}</b><span>${BLNS[(+dd[1]||1)-1]}</span></div><div><b>${esc(a.Kegiatan)}</b><span>\ud83d\udd52 ${esc(a.Waktu||'-')} \u2022 \ud83d\udccd ${esc(a.Tempat||'-')}</span></div><em>${cd(dayDiff(a))}</em></div>`}).join(''):`<b>Belum ada agenda mendatang</b><span>Agenda yang ditambahkan akan tampil di sini.</span>`}</div>`;
+  let h=`<div class="hero hg"><div class="hl"><span class="sal">${salam}</span><h2>Assalamu'alaikum${AUTH.user?', '+esc(AUTH.user.nama):''} \ud83d\udc4b</h2><div class="dt">${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${hj?' \u2022 '+hj+' H':''}</div>
    <p><b>SIMAS-NU</b> adalah aplikasi terpadu MWC NU Sukodono untuk mengelola administrasi surat menyurat, keuangan, agenda, dan dokumentasi kegiatan secara tertib, cepat, dan transparan.</p>
    <div class="acr">${[['S','Sistem'],['I','Informasi'],['M','Manajemen'],['A','Administrasi'],['S','Sukodono'],['NU','Nahdlatul Ulama']].map(x=>`<div class="ac"><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
-   <span class="mt">${esc(motto)}</span></div>
+   <span class="mt">${esc(motto)}</span></div>${spot}</div>
   ${infoIslami(now)}
   <div class="cards">
    <div class="card sc"><div class="si2">\ud83d\udce9</div><div><span>Surat Masuk</span><h3>${arM}</h3><small class="sb">Tahun ${yr}: ${tsm} \u2022 Bulan ini: ${smB}</small></div></div>
@@ -959,9 +1025,7 @@ function dash(){
   @@R2@@
   @@RA@@
   `;
-  let r2=`<div class="dgrid2"><div class="card"><h2 style="font-size:16px">\ud83d\udcc5 Agenda Mendatang</h2><ul class="list">`;
-  r2+=ag.length?ag.map(a=>{const d=String(a.Tanggal).split('-');return`<li style="display:flex;gap:12px;align-items:center"><div class="dtb"><b>${esc(d[2]||'')}</b><span>${BLNS[(+d[1]||1)-1]}</span></div><div><b>${esc(a.Kegiatan)}</b><br><small>${esc(a.Waktu)} \u2022 ${esc(a.Tempat)}</small></div><span class="cdb${dayDiff(a)<=0?' hi':''}">${cd(dayDiff(a))}</span></li>`}).join(''):'<li style="color:var(--mut)">Tidak ada agenda mendatang</li>';
-  r2+=`</ul></div>`+(AUTH.user?slideCard()
+  let r2=`<div class="dgrid2">${sholatCard()}`+(AUTH.user?slideCard()
    :`<div class="card gold"><h2 style="font-size:16px">\ud83d\udd10 Khusus Pengurus</h2><small style="color:var(--mut);line-height:1.5">Masuk dengan akun admin untuk membuat surat, mengelola arsip, keuangan, dan agenda.</small>
    <div class="qa" style="grid-template-columns:1fr"><button class="btn" onclick="openLogin()">Masuk Sekarang</button></div></div>`)+`</div>`;
   let ra='';
@@ -979,6 +1043,7 @@ function dash(){
       <div class="rg"><span>\ud83d\udcb5 Pemasukan</span><b>${rp(pmB)}</b></div><div class="rg" style="border-bottom:0"><span>\ud83e\uddfe Pengeluaran</span><b style="color:var(--red)">${rp(pkB)}</b></div>
       <div class="prg"><i style="width:${pk}%"></i></div><small style="color:var(--mut)">${pmB?pk+'% dari pemasukan bulan ini terpakai':'Belum ada pemasukan bulan ini'}</small></div></div>`}
   $('main').innerHTML='<div class="dashw">'+h.replace('@@R2@@',r2).replace('@@RA@@',ra)+'</div>';
+  startSholat();
 }
 
 function fmtMoney(el){const d=el.value.replace(/\D/g,'');el.value=d?d.replace(/\B(?=(\d{3})+(?!\d))/g,'.'):''}
