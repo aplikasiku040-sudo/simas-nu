@@ -53,6 +53,11 @@ body{font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color
 .sh i{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center;font-weight:800;font-style:normal;font-size:13px}
 .sh b{font-size:14px;line-height:1.2}.sh small{display:block;font-size:11px;opacity:.85;font-weight:400}
 .side a{display:flex;gap:10px;padding:14px 18px;color:var(--tx);text-decoration:none;border-left:4px solid transparent;cursor:pointer}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid #dbe7df;margin:2px 0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{white-space:nowrap;padding:10px 16px;border-radius:10px 10px 0 0;color:var(--mut);cursor:pointer;font-weight:600;font-size:14px;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs a:hover{background:#eaf3ed;color:var(--g)}
+.tabs a.on{color:var(--g);background:#e6f2ea;border-bottom-color:var(--gold)}
 .side a.on{background:#e6f2ea;border-left-color:var(--gold);color:var(--g);font-weight:600}
 .side a.grp{justify-content:space-between;align-items:center}
 .side a.grp.act{color:var(--g);font-weight:600}
@@ -353,7 +358,8 @@ const tgl=s=>{if(!s)return'';const d=new Date(s);return isNaN(d)?s:d.toLocaleDat
 
 const SUB={
  surat:[['surat','\u2709\ufe0f','Rekap Surat']], // tambah sub menu baru cukup di sini
- pengaturan:[['set_pengurus','\ud83d\udc65','Data Pengurus'],['set_kop','\ud83c\udfdb\ufe0f','Sekretariat dan Kop'],['set_surat','\u2709\ufe0f','Pengaturan Surat'],['set_admin','\ud83d\udee1\ufe0f','Kelola Admin'],['set_pelihara','\ud83e\uddf9','Pemeliharaan']]};
+};
+const SETTABS=[['set_pengurus','\ud83d\udc65','Data Pengurus'],['set_kop','\ud83c\udfdb\ufe0f','Sekretariat dan Kop'],['set_surat','\u2709\ufe0f','Pengaturan Surat'],['set_admin','\ud83d\udee1\ufe0f','Kelola Admin'],['set_pelihara','\ud83e\uddf9','Pemeliharaan']];
 let grpOpen={surat:true};
 function buildMenu(){
   const lg=!!AUTH.user,ut=lg&&AUTH.user.peran==='utama',bd=lg&&AUTH.user.peran==='bendahara';   // pengunjung: hanya Dashboard; bendahara: Keuangan saja; lainnya tanpa Pengaturan
@@ -380,12 +386,13 @@ function toggleSheet(force){
 function setActive(){
   const open=$('sheet').classList.contains('open');
   document.querySelectorAll('[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+  document.querySelectorAll('[data-v="pengaturan"]').forEach(a=>a.classList.toggle('on',isSet()));
   document.querySelectorAll('.side .grp').forEach(a=>a.classList.toggle('act',!!(SUB[a.dataset.g]||[]).some(x=>x[0]===view)));
   $('bnd').classList.toggle('on',view==='dashboard'&&!open);
   $('bnm').classList.toggle('on',view!=='dashboard'||open);
   $('bnm').classList.toggle('cls',open);
 }
-function go(v){if(!allowed(v))v='dashboard';view=v;q='';Object.keys(SUB).forEach(k=>{grpOpen[k]=SUB[k].some(x=>x[0]===v)});setGrp();   // hanya grup yang berisi halaman aktif yang terbuka
+function go(v){if(v==='pengaturan')v='set_pengurus';if(!allowed(v))v='dashboard';view=v;q='';Object.keys(SUB).forEach(k=>{grpOpen[k]=SUB[k].some(x=>x[0]===v)});setGrp();   // hanya grup yang berisi halaman aktif yang terbuka
   toggleSheet(false);render();scrollTo(0,0)}
 function loading(on){$('load').style.display=on?'block':'none'}
 let tt;
@@ -544,7 +551,7 @@ async function ubahNamaAdm(u){const a=ADM.find(x=>x.username===u);if(!a)return;
     const ak=akunList();if(ak.some(x=>x.u===u)){akunSimpan(ak.map(x=>x.u===u?Object.assign({},x,{nama:v}):x))}
     toast('Nama berhasil diubah')}catch(e){busy(false);toast(e.message,'err')}}
 function adminPage(){
-  $('main').innerHTML=`<h2>\ud83d\udee1\ufe0f Kelola Admin</h2>
+  $('main').innerHTML=setTabs()+`
   <div class="card" style="max-width:1000px;margin-bottom:14px"><h2 style="font-size:16px">Ganti Kata Sandi Saya</h2><small style="color:var(--mut)">Akun: <b>${esc(AUTH.user.nama)}</b> (@${esc(AUTH.user.username)}). Setelah diganti, perangkat lain yang tersimpan harus masuk ulang dengan kata sandi baru.</small>
    <label ${LBL}>Kata sandi saat ini</label>${pwField('pw0')}<label ${LBL}>Kata sandi baru (minimal 6 karakter)</label>${pwField('pw1')}<label ${LBL}>Ulangi kata sandi baru</label>${pwField('pw2')}
    <div class="acts"><button class="btn" onclick="gantiPw()">\ud83d\udd11 Simpan Kata Sandi</button></div></div>
@@ -1241,10 +1248,11 @@ function setForm(g){const st=D.pengaturan||{};
     h+=`<label style="display:block;font-size:13px;color:var(--mut);margin:12px 0 4px">${l}</label>`+
     (t==='textarea'?`<textarea rows="3" id="s_${k}">${esc(st[k])}</textarea>`:`<input id="s_${k}" value="${esc(st[k])}" placeholder="${esc(SETH[k]||'')}">`)});
   return h+`<div class="acts"><button class="btn" onclick="saveSet()">\ud83d\udcbe Simpan</button></div></div>`}
+function setTabs(){return `<h2>\u2699\ufe0f Pengaturan</h2><div class="tabs">${SETTABS.map(([v,ic,t])=>`<a class="${v===view?'on':''}" onclick="go('${v}')">${ic} ${t}</a>`).join('')}</div>`}
 function setPage(){
   const g=SETG[view];if(!g)return;
   if(view==='set_admin')return adminPage();
-  let h=`<h2>${g.ic} ${g.t}</h2>`;
+  let h=setTabs();
   if(view==='set_pengurus')h+=setForm(g);
   else if(view==='set_kop')h+=setForm(g)+logoCard();
   else if(view==='set_surat')h+=setForm(g)+ttdCard();
