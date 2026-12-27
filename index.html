@@ -888,19 +888,10 @@ function dash(){
   const smB=arB.filter(r=>r.Jenis!=='Surat Keluar').length,skB=arB.filter(r=>r.Jenis==='Surat Keluar').length;
   let pmB=0,pkB=0;(D.keuangan||[]).forEach(r=>{if(String(r.Tanggal).slice(0,7)!==mon)return;const n=Number(r.Nominal)||0;r.Jenis==='Pemasukan'?pmB+=n:pkB+=n});
   const agB=agAll.filter(a=>String(a.Tanggal).slice(0,7)===mon).length;
-  const spot=agToday.length?`<div class="spot"><small>\ud83d\udccc SOROTAN HARI INI</small><b>${esc(agToday[0].Kegiatan)}</b><span>\ud83d\udd52 ${esc(agToday[0].Waktu||'-')}<br>\ud83d\udccd ${esc(agToday[0].Tempat||'-')}</span>${agToday.length>1?`<em>+${agToday.length-1} agenda lain hari ini</em>`:''}</div>`
-    :nextAg?`<div class="spot"><small>\ud83d\udccc AGENDA BERIKUTNYA \u2022 ${cd(dayDiff(nextAg)).toUpperCase()}</small><b>${esc(nextAg.Kegiatan)}</b><span>\ud83d\udcc5 ${esc(tgl(nextAg.Tanggal))} \u2022 ${esc(nextAg.Waktu||'-')}<br>\ud83d\udccd ${esc(nextAg.Tempat||'-')}</span></div>`
-    :`<div class="spot"><small>\ud83d\udccc SOROTAN</small><b>Belum ada agenda mendatang</b><span>Agenda yang ditambahkan akan tampil di sini.</span></div>`;
-  const F=[['\ud83d\uddc2\ufe0f','Arsip Surat Tertata','Surat masuk dan surat keluar tersimpan rapi, mudah dicari, lengkap dengan berkas PDF.'],
-    ['\u2709\ufe0f','Surat Otomatis','Nomor, bulan, dan tanggal terisi otomatis, lalu cetak PDF dengan kop resmi.'],
-    ['\ud83d\udcb0','Keuangan Transparan','Pemasukan, pengeluaran, dan saldo tercatat jelas dengan laporan PDF siap dibagikan.'],
-    ['\ud83d\udcc5','Agenda dan Dokumentasi','Jadwal kegiatan dan foto dokumentasi terkumpul dalam satu tempat.'],
-    ['\u270d\ufe0f','Tanda Tangan Digital','Pilihan tanda tangan dan stempel digital pada surat, atau tetap manual.'],
-    ['\u2601\ufe0f','Mudah Diakses','Data tersimpan di Google Spreadsheet dan Drive, bisa dibuka dari HP maupun komputer.']];
-  let h=`<div class="hero hg"><div><span class="sal">${salam}</span><h2>Assalamu'alaikum${AUTH.user?', '+esc(AUTH.user.nama):''} \ud83d\udc4b</h2><div class="dt">${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${hj?' \u2022 '+hj+' H':''}</div>
+  let h=`<div class="hero"><span class="sal">${salam}</span><h2>Assalamu'alaikum${AUTH.user?', '+esc(AUTH.user.nama):''} \ud83d\udc4b</h2><div class="dt">${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${hj?' \u2022 '+hj+' H':''}</div>
    <p><b>SIMAS-NU</b> adalah aplikasi terpadu MWC NU Sukodono untuk mengelola administrasi surat menyurat, keuangan, agenda, dan dokumentasi kegiatan secara tertib, cepat, dan transparan.</p>
    <div class="acr">${[['S','Sistem'],['I','Informasi'],['M','Manajemen'],['A','Administrasi'],['S','Sukodono'],['NU','Nahdlatul Ulama']].map(x=>`<div class="ac"><b>${x[0]}</b>${x[1]}</div>`).join('')}</div>
-   <span class="mt">${esc(motto)}</span></div>${spot}</div>
+   <span class="mt">${esc(motto)}</span></div>
   <div class="cards">
    <div class="card sc"><div class="si2">\ud83d\udce9</div><div><span>Surat Masuk</span><h3>${arM}</h3><small class="sb">Tahun ${yr}: ${tsm} \u2022 Bulan ini: ${smB}</small></div></div>
    <div class="card sc"><div class="si2">\ud83d\udce4</div><div><span>Surat Keluar</span><h3>${arK}</h3><small class="sb">Tahun ${yr}: ${tsk} \u2022 Bulan ini: ${skB}</small></div></div>
@@ -908,17 +899,6 @@ function dash(){
    <div class="card sc"><div class="si2">\ud83d\udcc5</div><div><span>Agenda</span><h3>${agAll.length}</h3><small class="sb">Mendatang: ${agAll.filter(a=>String(a.Tanggal)>=today).length} \u2022 Hari ini: ${agToday.length}</small></div></div></div>
   @@R2@@
   @@RA@@
-  <div class="dh"><h2>\ud83d\udcca Grafik Tahun ${yr}</h2><select class="fl" onchange="dyr=this.value;dash()">${yrs.map(y=>`<option value="${y}" ${y===yr?'selected':''}>${y}</option>`).join('')}</select></div>
-  <div class="card" style="margin-bottom:14px"><h2 style="font-size:16px;margin-bottom:2px">Arus Kas Bulanan</h2>
-   <div class="chips"><div class="dchip up">Pemasukan<b>${fmtR(tm)}</b></div><div class="dchip dn">Pengeluaran<b>${fmtR(tk)}</b></div><div class="dchip ${sel>=0?'up':'dn'}">${sel>=0?'Surplus':'Defisit'}<b>${fmtR(Math.abs(sel))}</b></div><div class="dchip">Saldo akhir<b>${fmtR(sal[mx])}</b></div></div>
-   <div class="lgd"><span><i style="background:#00863f"></i>Pemasukan</span><span><i style="background:#d4a017"></i>Pengeluaran</span><span><i style="background:#2a6f97"></i>Saldo kumulatif</span></div>
-   ${tm||tk||awal?barChart(BLNS,[{name:'Pemasukan',vals:m,grad:'gG'},{name:'Pengeluaran',vals:k,grad:'gY'}],{name:'Saldo',vals:sal,color:'#2a6f97'},shortRp,fmtR):'<div class="empty">Belum ada data keuangan</div>'}</div>
-  <div class="dgrid"><div class="card"><h2 style="font-size:16px;margin-bottom:2px">Surat Masuk dan Keluar</h2>
-   <div class="lgd"><span><i style="background:#00863f"></i>Surat Masuk</span><span><i style="background:#d4a017"></i>Surat Keluar</span></div>
-   ${tst?barChart(BLNS,[{name:'Surat Masuk',vals:sm,grad:'gG'},{name:'Surat Keluar',vals:sk,grad:'gY'}],null,v=>Math.round(v)===v?v:'',v=>v+' surat'):'<div class="empty">Belum ada data surat pada tahun ini</div>'}</div>
-   <div class="card"><h2 style="font-size:16px;margin-bottom:6px">Proporsi Surat ${yr}</h2><div class="dnt">${donut([tsm,tsk],['#00863f','#d4a017'],tst,'surat')}
-    <div class="lgd" style="flex-direction:column;gap:6px;align-self:stretch"><span><i style="background:#00863f"></i>Surat Masuk: <b>${tsm}</b> (${pct(tsm)}%)</span><span><i style="background:#d4a017"></i>Surat Keluar: <b>${tsk}</b> (${pct(tsk)}%)</span></div></div></div></div>
-  <div class="dh"><h2>\ud83d\udca1 Manfaat SIMAS-NU</h2></div><div class="feats">${F.map(f=>`<div class="ft"><i>${f[0]}</i><b>${f[1]}</b><small>${f[2]}</small></div>`).join('')}</div>
   `;
   let r2=`<div class="dgrid2"><div class="card"><h2 style="font-size:16px">\ud83d\udcc5 Agenda Mendatang</h2><ul class="list">`;
   r2+=ag.length?ag.map(a=>{const d=String(a.Tanggal).split('-');return`<li style="display:flex;gap:12px;align-items:center"><div class="dtb"><b>${esc(d[2]||'')}</b><span>${BLNS[(+d[1]||1)-1]}</span></div><div><b>${esc(a.Kegiatan)}</b><br><small>${esc(a.Waktu)} \u2022 ${esc(a.Tempat)}</small></div><span class="cdb${dayDiff(a)<=0?' hi':''}">${cd(dayDiff(a))}</span></li>`}).join(''):'<li style="color:var(--mut)">Tidak ada agenda mendatang</li>';
